@@ -1,10 +1,10 @@
 """Upstox OAuth 2.0 authentication and daily token caching."""
 
 import json
+import os
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlencode
-import os
 
 import requests
 

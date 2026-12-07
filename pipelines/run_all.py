@@ -64,7 +64,7 @@ def main() -> None:
                 )
                 save_bronze_candles(symbol=sym, payload=payload, run_date=args.to_date)
                 build_silver_for_symbol(symbol=sym)
-            except Exception as exc:
+            except (RuntimeError, ValueError, OSError, KeyError) as exc:
                 logger.error("Failed processing %s: %s", sym, exc)
                 failed_symbols.append(sym)
 

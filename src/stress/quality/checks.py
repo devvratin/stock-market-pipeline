@@ -88,7 +88,7 @@ def check_no_unexpected_gaps(
     dates = pd.to_datetime(df["trade_date"]).sort_values()
     gaps = dates.diff().dt.days
     bad_gaps = gaps[gaps > max_calendar_gap_days]
-    failed = int(len(bad_gaps))
+    failed = len(bad_gaps)
     max_gap = int(gaps.max()) if len(gaps.dropna()) > 0 else 0
     return CheckResult(
         name="no_unexpected_gaps",
