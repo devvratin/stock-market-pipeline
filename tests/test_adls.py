@@ -50,7 +50,7 @@ def test_sync_medallion_to_adls_preserves_partition_paths(tmp_path):
 
 
 def test_airflow_dag_file_has_valid_python_syntax():
-    dag_path = Path("dags/nifty_stress_dag.py")
+    dag_path = Path("dags/nifty_stress_dags.py")
     source = dag_path.read_text(encoding="utf-8")
     ast.parse(source)
     assert "nifty50_market_stress_daily" in source

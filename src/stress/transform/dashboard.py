@@ -14,6 +14,7 @@ st.caption("Medallion Pipeline: Upstox API -> Bronze JSON -> Silver Parquet -> D
 index_path = config.GOLD_DIR / "nifty50_stress.parquet"
 stock_path = config.GOLD_DIR / "stock_stress.parquet"
 
+
 if not index_path.exists() or not stock_path.exists():
     st.error("Gold tables not found. Run `uv run python pipelines/run_all.py` first.")
     st.stop()

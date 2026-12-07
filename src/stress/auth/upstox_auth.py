@@ -4,6 +4,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlencode
+import os
 
 import requests
 
@@ -81,7 +82,10 @@ def load_todays_token(token_path: Path = DEFAULT_TOKEN_PATH) -> str | None:
 
 
 def get_token(token_path: Path = DEFAULT_TOKEN_PATH) -> str:
-    """Return today's valid token, or prompt the user to log in once."""
+    env_token = os.getenv("UPSTOX_ACCESS_TOKEN", "").strip()
+    if env_token:
+        logger.info("Using UPSTOX_ACCESS_TOKEN from environment.")
+        return env_token
     cached = load_todays_token(token_path)
     if cached:
         logger.info("Using cached Upstox token for %s.", _today_ist())

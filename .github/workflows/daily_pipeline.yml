@@ -1,0 +1,29 @@
+name: Daily Nifty 50 Pipeline
+
+on:
+  schedule:
+    # 11:00 UTC = 16:30 IST (1 hour after NSE market close), Monday to Friday
+    - cron: "0 11 * * 1-5"
+  workflow_dispatch: # Allows manual 1-click runs from the GitHub Actions tab
+
+jobs:
+  fetch-and-sync:
+    runs-on: ubuntu-latest
+    env:
+      UPSTOX_ACCESS_TOKEN: ${{ secrets.UPSTOX_ACCESS_TOKEN }}
+      AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}
+      AZURE_CONTAINER_NAME: ${{ secrets.AZURE_CONTAINER_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Run Bronze -> Silver -> Gold pipeline (50 stocks + India VIX)
+        run: uv run python pipelines/run_all.py
+
+      - name: Sync Medallion layers to Azure Data Lake Gen2
+        run: uv run python pipelines/run_upload_adls.py
